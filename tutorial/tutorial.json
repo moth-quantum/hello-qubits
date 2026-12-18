@@ -1,0 +1,291 @@
+{
+  "title": "Hello Quantum: taking your first steps into quantum computation",
+  "intro": "An interactive version of Hello Quantum by Dr James Wootton. Learn the fundamentals of quantum computing by asking qubits questions, giving them answers with X, Z and H, making them talk to each other with CZ, and then stepping beyond Clifford gates and beyond two qubits.",
+  "source": {
+    "label": "Hello Quantum, by Dr James Wootton",
+    "url": "https://medium.com/qiskit/hello-quantum-2c1c00fe830c"
+  },
+  "chapters": [
+    {
+      "title": "1. Asking qubits questions",
+      "concept": "Normal computers store and process information using bits, which take one of two values, usually called 0 and 1. Quantum computers use qubits: quantum objects that can be made to give us a bit. Getting a bit from a qubit is like asking it a question that it answers with 0 or 1. Of the infinite set of possible questions, two have become favourites. We draw a qubit as a pair of circles, one for each question. A black circle means the qubit is certain to answer 0, a white circle certain to answer 1, and a grey (outline) circle means it will decide randomly at the moment it is asked.",
+      "puzzles": [
+        {
+          "title": "Black or white?",
+          "text": "Normal computers use bits: 0 or 1. Quantum computers use qubits, which give us a bit when we ask them a question.\n\nWe draw a qubit as a pair of circles, one for each of our two favourite questions. Here Z1 is the bottom circle of qubit 1 and X1 is its top circle.\n\nBlack means the qubit is certain to answer 0. White means certain to answer 1. Grey means it will decide at random when asked.\n\nQubits start life as |0⟩: the bottom circle is black. Use the X gate to make the bottom circle white.",
+          "start": [],
+          "visible": ["ZI", "XI"],
+          "buttons": [
+            { "label": "X on qubit 1", "gate": "x", "qubit": 1 }
+          ],
+          "goal": { "ZI": -1 },
+          "solution": [0],
+          "after": "The X gate flips the bottom circle, just like flipping a light switch. The qubit would now answer 1 when asked about its bottom circle. This state is called |1⟩. The top circle stayed grey: random stays random."
+        },
+        {
+          "title": "One certainty at a time",
+          "text": "The H gate swaps the two circles of a qubit.\n\nStarting from |0⟩, swap the black circle up to the top, so that the qubit is certain of its answer to the top question instead.",
+          "start": [],
+          "visible": ["ZI", "XI"],
+          "buttons": [
+            { "label": "X on qubit 1", "gate": "x", "qubit": 1 },
+            { "label": "H on qubit 1", "gate": "h", "qubit": 1 }
+          ],
+          "goal": { "XI": 1 },
+          "solution": [1],
+          "after": "When the top circle is certain, the bottom one is completely random, and vice versa. A qubit can only be certain of its answer to one question at a time. This new state is called |+⟩."
+        },
+        {
+          "title": "The minus state",
+          "text": "Now make the top circle white instead. This state is called |-⟩.\n\nThere is more than one way: you can do an X before the H, or a Z after it. The Z gate flips the top circle, just as X flips the bottom one.",
+          "start": [],
+          "visible": ["ZI", "XI"],
+          "buttons": [
+            { "label": "X on qubit 1", "gate": "x", "qubit": 1 },
+            { "label": "Z on qubit 1", "gate": "z", "qubit": 1 },
+            { "label": "H on qubit 1", "gate": "h", "qubit": 1 }
+          ],
+          "goal": { "XI": -1 },
+          "solution": [0, 2],
+          "after": "X then H gives |-⟩, and so does H then Z. Notice that X does nothing to a grey circle, and neither does Z: random stays random."
+        }
+      ]
+    },
+    {
+      "title": "2. Two qubits",
+      "concept": "With two qubits, describing each one by its own two circles is not enough. Their answers can be random on their own but certain to agree or disagree when both are asked at once. So we add circles for every pair of questions: where the rows of the two qubits meet, a black circle means the answers are certain to agree, white means certain to disagree, and grey means agreement is random.",
+      "puzzles": [
+        {
+          "title": "Where did the certainty go?",
+          "text": "These two qubits have been through a little quantum program. Now all four of their own circles are grey: whichever question you ask either qubit, the answer is random.\n\nSo where has the certainty gone? Look at Z1Z2, nestled between the bottom circles. It is black: the two bottom answers are random, but certain to agree.\n\nX1X2, where the top rows meet, is white: the top answers are certain to disagree. Z1X2 and X1Z2 are grey: those agree only at random.\n\nUse X on qubit 2 to turn the agreement of the bottom answers into a disagreement.",
+          "start": [
+            { "gate": "h", "qubit": 1 },
+            { "gate": "cx", "qubit": 1 },
+            { "gate": "z", "qubit": 1 }
+          ],
+          "visible": ["ZI", "XI", "IZ", "IX", "ZZ", "XX", "ZX", "XZ"],
+          "buttons": [
+            { "label": "X on qubit 2", "gate": "x", "qubit": 2 }
+          ],
+          "goal": { "ZZ": -1 },
+          "solution": [0],
+          "highlight": ["ZZ", "XX"],
+          "after": "Changing qubit 2's bottom circle also changes how it relates to qubit 1: agreements become disagreements. So X flips a whole row of circles, not just one. The qubits truly did not know their answers until asked, yet they always conspire to agree or disagree."
+        },
+        {
+          "title": "Agree on top",
+          "text": "Same two qubits. Their top answers are certain to disagree (X1X2 is white).\n\nZ flips a qubit's top circle, and with it the whole top row of that qubit. Make the top answers certain to agree.",
+          "start": [
+            { "gate": "h", "qubit": 1 },
+            { "gate": "cx", "qubit": 1 },
+            { "gate": "z", "qubit": 1 }
+          ],
+          "visible": ["ZI", "XI", "IZ", "IX", "ZZ", "XX", "ZX", "XZ"],
+          "buttons": [
+            { "label": "Z on qubit 1", "gate": "z", "qubit": 1 },
+            { "label": "Z on qubit 2", "gate": "z", "qubit": 2 }
+          ],
+          "goal": { "XX": 1 },
+          "solution": [0],
+          "after": "One Z on either qubit is enough. Two would flip X1X2 twice and put it back. With these eight circles we have a full description of the answers to expect, whatever pair of questions we ask."
+        }
+      ]
+    },
+    {
+      "title": "3. Giving qubits answers",
+      "concept": "Qubits all start as |0⟩: when asked about their bottom circle, they answer 0. X flips a qubit's bottom circle and its whole row. Z flips its top circle and that row. H swaps the two circles of a qubit, along with their rows. These are Clifford operations: gates with a straightforward effect on the circles.",
+      "puzzles": [
+        {
+          "title": "Flip both",
+          "text": "Two qubits at the start of their lives: both bottom circles are black, and so is Z1Z2, because both bottom answers will be 0 and so certainly agree.\n\nMake both qubits answer 1 to their bottom question. Watch what happens to Z1Z2.",
+          "start": [],
+          "visible": ["ZI", "XI", "IZ", "IX", "ZZ", "XX", "ZX", "XZ"],
+          "buttons": [
+            { "label": "X on qubit 1", "gate": "x", "qubit": 1 },
+            { "label": "X on qubit 2", "gate": "x", "qubit": 2 }
+          ],
+          "goal": { "ZI": -1, "IZ": -1 },
+          "solution": [0, 1],
+          "after": "Each X flipped a whole row, so Z1Z2 was flipped twice and is black again. Both qubits now answer 1, so their answers still agree."
+        },
+        {
+          "title": "Swap the rows",
+          "text": "H swaps the two circles of a qubit, and their whole rows with them.\n\nMove the certainty of both qubits up to their top circles, to make the state |+⟩ on each.",
+          "start": [],
+          "visible": ["ZI", "XI", "IZ", "IX", "ZZ", "XX", "ZX", "XZ"],
+          "buttons": [
+            { "label": "X on qubit 1", "gate": "x", "qubit": 1 },
+            { "label": "H on qubit 1", "gate": "h", "qubit": 1 },
+            { "label": "H on qubit 2", "gate": "h", "qubit": 2 },
+            { "label": "X on qubit 2", "gate": "x", "qubit": 2 }
+          ],
+          "goal": { "XI": 1, "IX": 1 },
+          "solution": [1, 2],
+          "after": "Z1Z2 moved to X1Z2 and then to X1X2: the certainty travelled across the grid. But H alone can't explore the whole grid. For that, the qubits need to talk to each other."
+        },
+        {
+          "title": "Plus and minus",
+          "text": "Make qubit 1 |-⟩ (top circle white) and qubit 2 |+⟩ (top circle black).",
+          "start": [],
+          "visible": ["ZI", "XI", "IZ", "IX", "ZZ", "XX", "ZX", "XZ"],
+          "buttons": [
+            { "label": "X on qubit 1", "gate": "x", "qubit": 1 },
+            { "label": "Z on qubit 1", "gate": "z", "qubit": 1 },
+            { "label": "H on qubit 1", "gate": "h", "qubit": 1 },
+            { "label": "H on qubit 2", "gate": "h", "qubit": 2 }
+          ],
+          "goal": { "XI": -1, "IX": 1 },
+          "solution": [2, 1, 3],
+          "after": "Now the top answers are certain to disagree, so X1X2 is white."
+        }
+      ]
+    },
+    {
+      "title": "4. Making qubits talk to each other",
+      "concept": "When programming quantum computers, our goal is to guide the limited certainty of the qubits on a journey from input to output. For that we need gates that act on more than one qubit at once: controlled gates. One of the most important is the controlled-Z, or CZ. There are three ways to explain what it does. They seem to say quite different things, but they are all equally true.",
+      "puzzles": [
+        {
+          "title": "CZ as a switch",
+          "text": "One way to explain CZ: it looks at the bottom circle of qubit 1. If it is white, CZ does a Z to qubit 2. If it is black, it does nothing. Qubit 1 acts like a switch.\n\nHere qubit 1's bottom circle is white, and qubit 2 is |+⟩. Use CZ to make qubit 2's top circle white.",
+          "start": [
+            { "gate": "x", "qubit": 1 },
+            { "gate": "h", "qubit": 2 }
+          ],
+          "visible": ["ZI", "XI", "IZ", "IX", "ZZ", "XX", "ZX", "XZ"],
+          "buttons": [
+            { "label": "CZ", "gate": "cz" }
+          ],
+          "goal": { "IX": -1 },
+          "solution": [0],
+          "after": "The switch was on, so qubit 2 got a Z."
+        },
+        {
+          "title": "The other way round",
+          "text": "A second explanation is exactly the same, with the roles reversed: qubit 2's bottom circle is the switch, and qubit 1 might get a Z.\n\nHere qubit 2's bottom circle is white and qubit 1 is |+⟩. Make qubit 1's top circle white.",
+          "start": [
+            { "gate": "h", "qubit": 1 },
+            { "gate": "x", "qubit": 2 }
+          ],
+          "visible": ["ZI", "XI", "IZ", "IX", "ZZ", "XX", "ZX", "XZ"],
+          "buttons": [
+            { "label": "CZ", "gate": "cz" }
+          ],
+          "goal": { "XI": -1 },
+          "solution": [0],
+          "after": "It is the exact same CZ, interpreted in the completely opposite way."
+        },
+        {
+          "title": "CZ moves circles",
+          "text": "The third explanation is quite different: CZ simply moves circles around. It swaps X1 with X1Z2 on the left, and X2 with Z1X2 on the right.\n\nBoth qubits are |+⟩. Use CZ to move their certainty into the correlations.",
+          "start": [
+            { "gate": "h", "qubit": 1 },
+            { "gate": "h", "qubit": 2 }
+          ],
+          "visible": ["ZI", "XI", "IZ", "IX", "ZZ", "XX", "ZX", "XZ"],
+          "buttons": [
+            { "label": "CZ", "gate": "cz" }
+          ],
+          "goal": { "XZ": 1, "ZX": 1 },
+          "solution": [0],
+          "after": "All the certainty is now in correlations: the qubits are entangled. But look at X1X2 at the very top. It went from black to grey, and nothing on this board explains where it went. Keep that mystery in mind for the next chapter."
+        },
+        {
+          "title": "Make a Bell pair",
+          "text": "Now put it all together. Starting from |00⟩, make the two qubits certain to agree on both their bottom answers and their top answers, while each answer on its own is random.",
+          "start": [],
+          "visible": ["ZI", "XI", "IZ", "IX", "ZZ", "XX", "ZX", "XZ"],
+          "buttons": [
+            { "label": "H on qubit 1", "gate": "h", "qubit": 1 },
+            { "label": "H on qubit 2", "gate": "h", "qubit": 2 },
+            { "label": "CZ", "gate": "cz" }
+          ],
+          "goal": { "ZZ": 1, "XX": 1 },
+          "solution": [0, 1, 2, 1],
+          "after": "This is a Bell state, one of the most famous entangled states. CZ moved certainty into X1Z2 and Z1X2, and the final H swapped them into Z1Z2 and X1X2."
+        }
+      ]
+    },
+    {
+      "title": "5. The full grid",
+      "concept": "Eight circles don't fully describe a pair of qubits. For a complete description, each qubit needs a third question, Y, and so a third circle. With all the agreements and disagreements between them, two qubits need a grid of 15 circles. The S gate is a quarter turn that moves a qubit's top circle (X) into its new Y circle.",
+      "puzzles": [
+        {
+          "title": "The third question",
+          "text": "Here is the full grid of 15 circles. Each qubit has gained a third circle, Y1 and Y2, above the other two.\n\nQubit 1 is |+⟩. The S gate moves its X circle into its Y circle. Make Y1 black.",
+          "start": [
+            { "gate": "h", "qubit": 1 }
+          ],
+          "visible": "all",
+          "buttons": [
+            { "label": "S on qubit 1", "gate": "rz", "qubit": 1, "angle_pi": 0.5 },
+            { "label": "H on qubit 1", "gate": "h", "qubit": 1 }
+          ],
+          "goal": { "YI": 1 },
+          "solution": [0],
+          "after": "S moved the certainty from X1 to Y1. Two S gates make a Z."
+        },
+        {
+          "title": "Solve the CZ mystery",
+          "text": "In chapter 4, CZ turned X1X2 grey, and the small board couldn't say why. With the full grid we can.\n\nThese qubits are both certain about Y, so Y1Y2 is black and X1X2 is grey. Press CZ and watch X1X2.",
+          "start": [
+            { "gate": "h", "qubit": 1 },
+            { "gate": "h", "qubit": 2 },
+            { "gate": "rz", "qubit": 1, "angle_pi": 0.5 },
+            { "gate": "rz", "qubit": 2, "angle_pi": 0.5 }
+          ],
+          "visible": "all",
+          "buttons": [
+            { "label": "CZ", "gate": "cz" }
+          ],
+          "goal": { "XX": 1 },
+          "solution": [0],
+          "highlight": ["XX", "YY"],
+          "after": "CZ also swaps X1X2 with Y1Y2. That is the mystery solved: the top circle of the small board was being swapped with a circle that the small board didn't show."
+        }
+      ]
+    },
+    {
+      "title": "6. Beyond Clifford, beyond two qubits",
+      "concept": "Every gate so far is a Clifford gate: it only swaps circles or flips them between black and white. Clifford gates are key to moving information around in quantum computers, and to error correction. But for full quantum computation we need circles that are 'mostly black' or 'a bit biased towards white': non-Clifford gates such as T. And for more qubits we need many more circles: 63 for three qubits, 255 for four, 4^n - 1 for n.",
+      "puzzles": [
+        {
+          "title": "Shades of grey",
+          "text": "T is a non-Clifford gate: an eighth of a turn, half of an S. Tdg turns the other way.\n\nQubit 1 is |+⟩. Press T once and look at X1 and Y1: neither black nor white, but mostly black. The certainty has been spread out.\n\nMake Y1 black.",
+          "start": [
+            { "gate": "h", "qubit": 1 }
+          ],
+          "visible": "all",
+          "buttons": [
+            { "label": "T on qubit 1", "gate": "rz", "qubit": 1, "angle_pi": 0.25 },
+            { "label": "Tdg on qubit 1", "gate": "rz", "qubit": 1, "angle_pi": -0.25 }
+          ],
+          "goal": { "YI": 1 },
+          "solution": [0, 0],
+          "after": "Two T gates make an S. Non-Clifford gates let us spread certainty out, swish it around the grid, and recombine it in new and unexpected ways."
+        },
+        {
+          "title": "Beyond two qubits",
+          "text": "Two qubits need 15 circles. Three qubits need a cube of 63. Four need a hypercube of 255, and n qubits need 4^n - 1. The information grows exponentially.\n\nSo pictures like this one only work for small numbers of qubits. If we could easily picture a large quantum computer, we could easily simulate it, and there'd be no need to build one.\n\nBy guiding information through this huge space, quantum computers can find routes from input to output that are impossible on a normal computer. But when you are starting out, two qubits are plenty. Play freely with all the gates.",
+          "start": [],
+          "visible": "all",
+          "buttons": [
+            { "label": "X on qubit 1", "gate": "x", "qubit": 1 },
+            { "label": "Z on qubit 1", "gate": "z", "qubit": 1 },
+            { "label": "H on qubit 1", "gate": "h", "qubit": 1 },
+            { "label": "S on qubit 1", "gate": "rz", "qubit": 1, "angle_pi": 0.5 },
+            { "label": "T on qubit 1", "gate": "rz", "qubit": 1, "angle_pi": 0.25 },
+            { "label": "CZ", "gate": "cz" },
+            { "label": "X on qubit 2", "gate": "x", "qubit": 2 },
+            { "label": "Z on qubit 2", "gate": "z", "qubit": 2 },
+            { "label": "H on qubit 2", "gate": "h", "qubit": 2 },
+            { "label": "S on qubit 2", "gate": "rz", "qubit": 2, "angle_pi": 0.5 },
+            { "label": "T on qubit 2", "gate": "rz", "qubit": 2, "angle_pi": 0.25 }
+          ],
+          "goal": {},
+          "solution": [],
+          "after": ""
+        }
+      ]
+    }
+  ]
+}
