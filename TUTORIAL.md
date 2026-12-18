@@ -1,12 +1,12 @@
-# How qubit values depend on each other
+# Hello Quantum: taking your first steps into quantum computation
 
 *An interactive tutorial in Hello Qubits, written out in full so that it can be read, taught or followed without the game, by people or by AI models.*
 
-Two qubits are described by 15 numbers, called values. You cannot choose them freely: they depend on each other in a few ways that you can learn to see. This tutorial shows those ways one at a time, as puzzles. It follows on from the Hello Qubits puzzles (and the Hello Qiskit puzzles in the Qiskit textbook, especially Level 4 and its Bloch mode).
+An interactive version of Hello Quantum by Dr James Wootton. Learn the fundamentals of quantum computing by asking qubits questions, giving them answers with X, Z and H, making them talk to each other with CZ, and then stepping beyond Clifford gates and beyond two qubits.
 
 ## How to use this file
 
-- **Playing the game:** run Hello Qubits and choose *Interdependency tutorial* on the title screen. Each puzzle below is one screen.
+- **Playing the game:** run Hello Qubits and choose *Hello Quantum tutorial* on the title screen. Each puzzle below is one screen.
 - **Reading it:** each puzzle gives the starting values, the buttons and exactly what each does, the goal, a solution, and what it shows. Every number here was produced by the simulator in `tools/tutorial_engine.py`, which does exactly what the game does.
 - **Teaching from it (people or AI tutors):** take one puzzle at a time. Before revealing what happens, ask the learner to predict it. Don't invent numbers: compute them with `tools/tutorial_engine.py` (needs only numpy), or use the ones given here.
 
@@ -18,327 +18,285 @@ Two qubits are described by 15 numbers, called values. You cannot choose them fr
 - A **turn about a pole** G by angle theta applies exp(-i theta G / 2). For example ry(theta) on qubit 1 is a turn about Y1 by theta, and rx(theta) is a turn about X1.
 - The game board is the diamond from Hello Qubits, extended with the Y values: qubit 1's own values (Z1, X1, Y1) run down the left edge, qubit 2's down the right edge, and each correlation sits where its two rows meet.
 
-## 0. The bag of values
+## 1. Asking qubits questions
 
-Each value is a number between -1 and +1 for one way of asking the qubits for an output. For X, Y or Z on one qubit: +1 means certain to output 0, -1 certain to output 1, 0 completely random. For a correlation such as Z1Z2: +1 means the two Z outputs certainly agree, -1 certainly disagree, 0 random. Each combination of letters is called a Pauli word. Two qubits have 15 values, three have 63, n have 4^n - 1. Together they describe the qubits completely. We call them the bag of values.
+Normal computers store and process information using bits, which take one of two values, usually called 0 and 1. Quantum computers use qubits: quantum objects that can be made to give us a bit. Getting a bit from a qubit is like asking it a question that it answers with 0 or 1. Of the infinite set of possible questions, two have become favourites. We draw a qubit as a pair of circles, one for each question. A black circle means the qubit is certain to answer 0, a white circle certain to answer 1, and a grey (outline) circle means it will decide randomly at the moment it is asked.
 
-### Puzzle 0.1: Fifteen values
+### Puzzle 0.1: Black or white?
 
-Hello Qubits showed 8 values. Here are all 15: the Y values are back.
+Normal computers use bits: 0 or 1. Quantum computers use qubits, which give us a bit when we ask them a question.
 
-Each circle is one value: black is +1, white is -1, grey is 0. The number is shown too. Qubit 1's own values run down the left edge, qubit 2's down the right. Correlations sit where their rows meet.
+We draw a qubit as a pair of circles, one for each of our two favourite questions. Here Z1 is the bottom circle of qubit 1 and X1 is its top circle.
 
-Warm-up: make X1X2 = +1.
+Black means the qubit is certain to answer 0. White means certain to answer 1. Grey means it will decide at random when asked.
 
-- **Board shows:** all 15 values.
-- **Start:** Z2 = +1.000, Z1 = +1.000, Z1Z2 = +1.000.
-- **Buttons:**
-  1. *h on qubit 1*: turn about (X1 + Z1)/sqrt2 by +1 pi. Can move: Z1, Z1Z2, Z1X2, Z1Y2, X1, X1Z2, X1X2, X1Y2, Y1, Y1Z2, Y1X2, Y1Y2.
-  2. *h on qubit 2*: turn about (X2 + Z2)/sqrt2 by +1 pi. Can move: Z2, X2, Y2, Z1Z2, Z1X2, Z1Y2, X1Z2, X1X2, X1Y2, Y1Z2, Y1X2, Y1Y2.
-  3. *x on qubit 1*: turn about X1 by +1 pi. Can move: Z1, Z1Z2, Z1X2, Z1Y2, Y1, Y1Z2, Y1X2, Y1Y2. Discs: (Z1, Y1), (Z1Z2, Y1Z2), (Z1X2, Y1X2), (Z1Y2, Y1Y2).
-- **Goal:** X1X2 = +1 (within 0.05).
-- **A solution:** buttons 1, 2. Afterwards: X2 = +1.000, X1 = +1.000, X1X2 = +1.000.
-- **What it shows:** The h gates moved certainty from the Z values to the X values, a whole row at a time. Everything in this tutorial is about how values move together.
+Qubits start life as |0⟩: the bottom circle is black. Use the X gate to make the bottom circle white.
 
-## 1. Discs
-
-Two values that anticommute act like a point in a disc of radius 1: their squares add up to at most 1. A gate can turn the point around the disc. The disc has a pole: a third value, the product of the two, which the turn leaves alone. Counting rule: write the two words one above the other, qubit by qubit, and count the qubits where both have a letter (not I) and the letters differ. If the count is odd they anticommute and form a disc; if even, they commute and don't. The pole is the letter-wise product: X times Y is Z, Y times Z is X, Z times X is Y, a letter times itself is I, a letter times I is that letter (up to a sign, which doesn't matter here).
-
-### Puzzle 1.1: A partial turn
-
-Gates turn values like a point in a disc. The disc on the right shows the point (X1, Z1).
-
-ry(pi/4) turns qubit 1 by an eighth of a turn, from Z1 towards X1.
-
-Turn until X1 = +1.
-
-- **Board shows:** Z1, X1, Y1 only.
+- **Board shows:** Z1, X1 only.
 - **Start:** Z1 = +1.000.
 - **Buttons:**
-  1. *ry(pi/4) on qubit 1*: turn about Y1 by +0.25 pi. Can move: Z1, X1. Discs: (Z1, X1).
+  1. *X on qubit 1*: turn about X1 by +1 pi. Can move: Z1. Discs: (Z1, Y1).
+- **Goal:** Z1 = -1 (within 0.05).
+- **A solution:** buttons 1. Afterwards: Z1 = -1.000.
+- **What it shows:** The X gate flips the bottom circle, just like flipping a light switch. The qubit would now answer 1 when asked about its bottom circle. This state is called |1⟩. The top circle stayed grey: random stays random.
+
+### Puzzle 0.2: One certainty at a time
+
+The H gate swaps the two circles of a qubit.
+
+Starting from |0⟩, swap the black circle up to the top, so that the qubit is certain of its answer to the top question instead.
+
+- **Board shows:** Z1, X1 only.
+- **Start:** Z1 = +1.000.
+- **Buttons:**
+  1. *X on qubit 1*: turn about X1 by +1 pi. Can move: Z1. Discs: (Z1, Y1).
+  2. *H on qubit 1*: turn about (X1 + Z1)/sqrt2 by +1 pi. Can move: Z1, X1.
 - **Goal:** X1 = +1 (within 0.05).
-- **A solution:** buttons 1, 1. Afterwards: X1 = +1.000.
-- **What it shows:** Halfway, X1 and Z1 were both 0.707: the certainty was shared. X1 squared plus Z1 squared can never go above 1. The turn left Y1 alone: Y1 is the pole of this disc.
+- **A solution:** buttons 2. Afterwards: X1 = +1.000.
+- **What it shows:** When the top circle is certain, the bottom one is completely random, and vice versa. A qubit can only be certain of its answer to one question at a time. This new state is called |+⟩.
 
-### Puzzle 1.2: The third axis
+### Puzzle 0.3: The minus state
 
-Y1 is the third axis. An rx gate turns about the pole X1, so it moves the disc (Z1, Y1) and leaves X1 alone.
+Now make the top circle white instead. This state is called |-⟩.
 
-Make Y1 = +1.
+There is more than one way: you can do an X before the H, or a Z after it. The Z gate flips the top circle, just as X flips the bottom one.
 
-- **Board shows:** Z1, X1, Y1 only.
+- **Board shows:** Z1, X1 only.
 - **Start:** Z1 = +1.000.
 - **Buttons:**
-  1. *ry(pi/4) on qubit 1*: turn about Y1 by +0.25 pi. Can move: Z1, X1. Discs: (Z1, X1).
-  2. *rx(pi/4) on qubit 1*: turn about X1 by +0.25 pi. Can move: Z1, Y1. Discs: (Z1, Y1).
-  3. *rx(-pi/4) on qubit 1*: turn about X1 by -0.25 pi. Can move: Z1, Y1. Discs: (Z1, Y1).
-- **Goal:** Y1 = +1 (within 0.05).
-- **A solution:** buttons 3, 3. Afterwards: Y1 = +1.000.
-- **What it shows:** X1, Y1 and Z1 together form a ball: X1 squared plus Y1 squared plus Z1 squared is at most 1. Each pair is a disc, and the third is its pole.
+  1. *X on qubit 1*: turn about X1 by +1 pi. Can move: Z1. Discs: (Z1, Y1).
+  2. *Z on qubit 1*: turn about Z1 by +1 pi. Can move: X1. Discs: (X1, Y1).
+  3. *H on qubit 1*: turn about (X1 + Z1)/sqrt2 by +1 pi. Can move: Z1, X1.
+- **Goal:** X1 = -1 (within 0.05).
+- **A solution:** buttons 1, 3. Afterwards: X1 = -1.000.
+- **What it shows:** X then H gives |-⟩, and so does H then Z. Notice that X does nothing to a grey circle, and neither does Z: random stays random.
 
-### Puzzle 1.3: Discs everywhere
+## 2. Two qubits
 
-Any two values that anticommute form a disc, not just X, Y and Z on one qubit.
+With two qubits, describing each one by its own two circles is not enough. Their answers can be random on their own but certain to agree or disagree when both are asked at once. So we add circles for every pair of questions: where the rows of the two qubits meet, a black circle means the answers are certain to agree, white means certain to disagree, and grey means agreement is random.
 
-Counting rule: line up the two words. Count the qubits where both have a letter and the letters differ. Odd: a disc. Its pole is their product (X times Y is Z, Y times Z is X, Z times X is Y).
+### Puzzle 1.1: Where did the certainty go?
 
-Hover over each button to see the discs its pole turns, then try them. Press Next when ready.
+These two qubits have been through a little quantum program. Now all four of their own circles are grey: whichever question you ask either qubit, the answer is random.
 
-- **Board shows:** all 15 values.
-- **Start:** Z2 = +1.000, X1 = +1.000, X1Z2 = +1.000.
+So where has the certainty gone? Look at Z1Z2, nestled between the bottom circles. It is black: the two bottom answers are random, but certain to agree.
+
+X1X2, where the top rows meet, is white: the top answers are certain to disagree. Z1X2 and X1Z2 are grey: those agree only at random.
+
+Use X on qubit 2 to turn the agreement of the bottom answers into a disagreement.
+
+- **Board shows:** Z1, X1, Z2, X2, Z1Z2, X1X2, Z1X2, X1Z2 only.
+- **Start:** Z1Z2 = +1.000, X1X2 = -1.000.
+- **Outlined:** Z1Z2, X1X2.
 - **Buttons:**
-  1. *turn about Y1*: turn about Y1 by +0.25 pi. Can move: Z1, Z1Z2, Z1X2, Z1Y2, X1, X1Z2, X1X2, X1Y2. Discs: (Z1, X1), (Z1Z2, X1Z2), (Z1X2, X1X2), (Z1Y2, X1Y2).
-  2. *turn about Z1Z2*: turn about Z1Z2 by +0.25 pi. Can move: X2, Y2, Z1X2, Z1Y2, X1, X1Z2, Y1, Y1Z2. Discs: (X2, Z1Y2), (Y2, Z1X2), (X1, Y1Z2), (X1Z2, Y1).
-  3. *turn about Y1Z2*: turn about Y1Z2 by +0.25 pi. Can move: X2, Y2, Z1, Z1Z2, X1, X1Z2, Y1X2, Y1Y2. Discs: (X2, Y1Y2), (Y2, Y1X2), (Z1, X1Z2), (Z1Z2, X1).
-  4. *turn about X1Y2*: turn about X1Y2 by +0.25 pi. Can move: Z2, X2, Z1, Z1Y2, X1Z2, X1X2, Y1, Y1Y2. Discs: (Z2, X1X2), (X2, X1Z2), (Z1, Y1Y2), (Z1Y2, Y1).
-- **Goal:** none, explore.
-- **More:** Worked examples of the counting rule. X1 and Z1: they differ on qubit 1, count 1, a disc with pole Y1. Z1Z2 and X1X2: they differ on both qubits, count 2, no disc. X1 and Z1Z2: they differ on qubit 1 only (qubit 2 has a letter in only one word), count 1, a disc with pole Y1Z2. Z1Z2 and Z1X2: qubit 1 has Z and Z (same), qubit 2 has Z and X, count 1, a disc with pole Y2. For two qubits, every value belongs to 4 discs, and there are 20 discs in all.
+  1. *X on qubit 2*: turn about X2 by +1 pi. Can move: Z2, Z1Z2, X1Z2. Discs: (Z2, Y2), (Z1Z2, Z1Y2), (X1Z2, X1Y2).
+- **Goal:** Z1Z2 = -1 (within 0.05).
+- **A solution:** buttons 1. Afterwards: Z1Z2 = -1.000, X1X2 = -1.000.
+- **What it shows:** Changing qubit 2's bottom circle also changes how it relates to qubit 1: agreements become disagreements. So X flips a whole row of circles, not just one. The qubits truly did not know their answers until asked, yet they always conspire to agree or disagree.
 
-## 2. One turn moves many discs
+### Puzzle 1.2: Agree on top
 
-A turn about a pole turns every disc that has that pole, all at once and by the same angle. A pole on qubit 1 only anticommutes with words that have a letter on qubit 1, so a gate on some qubits can never change a value that only involves other qubits (locality). It can still change correlations that reach the qubits it acts on.
+Same two qubits. Their top answers are certain to disagree (X1X2 is white).
 
-### Puzzle 2.1: Whole rows
+Z flips a qubit's top circle, and with it the whole top row of that qubit. Make the top answers certain to agree.
 
-A turn turns every disc with its pole. ry on qubit 1 has pole Y1, and Y1 is the pole of four discs. Hover over the button to see them.
-
-Make X1 = +1 and X1X2 = +1 at the same time.
-
-- **Board shows:** all 15 values.
-- **Start:** X2 = +1.000, Z1 = +1.000, Z1X2 = +1.000.
+- **Board shows:** Z1, X1, Z2, X2, Z1Z2, X1X2, Z1X2, X1Z2 only.
+- **Start:** Z1Z2 = +1.000, X1X2 = -1.000.
 - **Buttons:**
-  1. *ry(pi/4) on qubit 1*: turn about Y1 by +0.25 pi. Can move: Z1, Z1Z2, Z1X2, Z1Y2, X1, X1Z2, X1X2, X1Y2. Discs: (Z1, X1), (Z1Z2, X1Z2), (Z1X2, X1X2), (Z1Y2, X1Y2).
-- **Goal:** X1 = +1, X1X2 = +1 (within 0.05).
-- **A solution:** buttons 1, 1. Afterwards: X2 = +1.000, X1 = +1.000, X1X2 = +1.000.
-- **What it shows:** Both discs turned together. This is what Hello Qiskit's Bloch mode meant by combining 'whole rows': one gate on qubit 1 turns every value in qubit 1's Z and X rows.
+  1. *Z on qubit 1*: turn about Z1 by +1 pi. Can move: X1, X1Z2, X1X2. Discs: (X1, Y1), (X1Z2, Y1Z2), (X1X2, Y1X2).
+  2. *Z on qubit 2*: turn about Z2 by +1 pi. Can move: X2, Z1X2, X1X2. Discs: (X2, Y2), (Z1X2, Z1Y2), (X1X2, X1Y2).
+- **Goal:** X1X2 = +1 (within 0.05).
+- **A solution:** buttons 1. Afterwards: Z1Z2 = +1.000, X1X2 = +1.000.
+- **What it shows:** One Z on either qubit is enough. Two would flip X1X2 twice and put it back. With these eight circles we have a full description of the answers to expect, whatever pair of questions we ask.
 
-### Puzzle 2.2: Locality
+## 3. Giving qubits answers
 
-A turn only moves values that anticommute with its pole. A pole on one qubit only anticommutes with words that have a letter on that qubit.
+Qubits all start as |0⟩: when asked about their bottom circle, they answer 0. X flips a qubit's bottom circle and its whole row. Z flips its top circle and that row. H swaps the two circles of a qubit, along with their rows. These are Clifford operations: gates with a straightforward effect on the circles.
 
-Make X1 = Z1 = 0.707 and Z2 = -1. Watch which values each button can touch.
+### Puzzle 2.1: Flip both
 
-- **Board shows:** all 15 values.
-- **Start:** Z2 = +1.000, Z1 = +1.000, Z1Z2 = +1.000.
+Two qubits at the start of their lives: both bottom circles are black, and so is Z1Z2, because both bottom answers will be 0 and so certainly agree.
+
+Make both qubits answer 1 to their bottom question. Watch what happens to Z1Z2.
+
+- **Board shows:** Z1, X1, Z2, X2, Z1Z2, X1X2, Z1X2, X1Z2 only.
+- **Start:** Z1 = +1.000, Z2 = +1.000, Z1Z2 = +1.000.
 - **Buttons:**
-  1. *ry(pi/4) on qubit 1*: turn about Y1 by +0.25 pi. Can move: Z1, Z1Z2, Z1X2, Z1Y2, X1, X1Z2, X1X2, X1Y2. Discs: (Z1, X1), (Z1Z2, X1Z2), (Z1X2, X1X2), (Z1Y2, X1Y2).
-  2. *ry(pi/4) on qubit 2*: turn about Y2 by +0.25 pi. Can move: Z2, X2, Z1Z2, Z1X2, X1Z2, X1X2, Y1Z2, Y1X2. Discs: (Z2, X2), (Z1Z2, Z1X2), (X1Z2, X1X2), (Y1Z2, Y1X2).
-- **Goal:** X1 = +0.707, Z1 = +0.707, Z2 = -1 (within 0.05).
-- **A solution:** buttons 1, 2, 2, 2, 2. Afterwards: Z2 = -1.000, Z1 = +0.707, Z1Z2 = -0.707, X1 = +0.707, X1Z2 = -0.707.
-- **What it shows:** Turns on qubit 2 never moved X1 or Z1. But they did move correlations such as Z1Z2 and X1Z2, which reach qubit 2.
+  1. *X on qubit 1*: turn about X1 by +1 pi. Can move: Z1, Z1Z2, Z1X2. Discs: (Z1, Y1), (Z1Z2, Y1Z2), (Z1X2, Y1X2).
+  2. *X on qubit 2*: turn about X2 by +1 pi. Can move: Z2, Z1Z2, X1Z2. Discs: (Z2, Y2), (Z1Z2, Z1Y2), (X1Z2, X1Y2).
+- **Goal:** Z1 = -1, Z2 = -1 (within 0.05).
+- **A solution:** buttons 1, 2. Afterwards: Z1 = -1.000, Z2 = -1.000, Z1Z2 = +1.000.
+- **What it shows:** Each X flipped a whole row, so Z1Z2 was flipped twice and is black again. Both qubits now answer 1, so their answers still agree.
 
-## 3. Radius is a budget
+### Puzzle 2.2: Swap the rows
 
-A disc's point can be anywhere inside it. When it is inside, the missing certainty is elsewhere in the bag. For a pure state (no noise) the squares of all 15 values add up to exactly 3 (for n qubits, 2^n - 1), and turns never change this total. The two values of a disc and its pole also share a budget of 1, so a loud pole squeezes every disc it belongs to. Entanglement is certainty moving from single-qubit values into correlations. A value at +1 or -1 is saturated: it is on the edge of every disc it belongs to.
+H swaps the two circles of a qubit, and their whole rows with them.
 
-### Puzzle 3.1: A loud pole squeezes
+Move the certainty of both qubits up to their top circles, to make the state |+⟩ on each.
 
-A disc and its pole share one budget: X1 squared plus Y1 squared plus Z1 squared is at most 1.
-
-Here Y1 = 0.707, so the disc (Z1, X1) is squeezed to radius 0.707 (the dashed circle).
-
-Turn the point to X1 = 0.707. Can you get X1 all the way to 1?
-
-- **Board shows:** Z1, X1, Y1 only.
-- **Start:** Z1 = +0.707, Y1 = +0.707.
+- **Board shows:** Z1, X1, Z2, X2, Z1Z2, X1X2, Z1X2, X1Z2 only.
+- **Start:** Z1 = +1.000, Z2 = +1.000, Z1Z2 = +1.000.
 - **Buttons:**
-  1. *ry(pi/4) on qubit 1*: turn about Y1 by +0.25 pi. Can move: Z1, X1. Discs: (Z1, X1).
-- **Goal:** X1 = +0.707, Z1 = +0 (within 0.05).
-- **A solution:** buttons 1, 1. Afterwards: X1 = +0.707, Y1 = +0.707.
-- **What it shows:** No: ry turns about Y1, so Y1 stays at 0.707 and keeps the disc small. A loud pole squeezes every disc it belongs to.
-
-### Puzzle 3.2: Entanglement takes the budget
-
-These qubits are in a Bell state: Z1Z2 = X1X2 = +1, Y1Y2 = -1, and every single-qubit value is 0. The budget (all squares add up to 3) is in the correlations.
-
-Make X1Z2 = +1 and Z1X2 = -1. Keep an eye on the disc (Z1, X1).
-
-- **Board shows:** all 15 values.
-- **Start:** Z1Z2 = +1.000, X1X2 = +1.000, Y1Y2 = -1.000.
-- **Buttons:**
-  1. *ry(pi/4) on qubit 1*: turn about Y1 by +0.25 pi. Can move: Z1, Z1Z2, Z1X2, Z1Y2, X1, X1Z2, X1X2, X1Y2. Discs: (Z1, X1), (Z1Z2, X1Z2), (Z1X2, X1X2), (Z1Y2, X1Y2).
-  2. *ry(pi/4) on qubit 2*: turn about Y2 by +0.25 pi. Can move: Z2, X2, Z1Z2, Z1X2, X1Z2, X1X2, Y1Z2, Y1X2. Discs: (Z2, X2), (Z1Z2, Z1X2), (X1Z2, X1X2), (Y1Z2, Y1X2).
-- **Goal:** X1Z2 = +1, Z1X2 = -1 (within 0.05).
-- **A solution:** buttons 1, 1. Afterwards: Z1X2 = -1.000, X1Z2 = +1.000, Y1Y2 = -1.000.
-- **What it shows:** The disc (Z1, X1) stayed at its centre: there was nothing in it to turn. The turn moved the whole row, but the certainty was all in the correlation discs. That is what entanglement looks like in the bag.
-
-## 4. Locked twins
-
-Values that commute are linked through their product. If a word R has value +1, then for any word P that commutes with R, the values of P and of P times R are equal: they are locked twins (equal and opposite if R = -1). A turn whose pole commutes with R moves both twins in the same way, so the lock is kept. Only a turn whose pole anticommutes with R can loosen it. If R is loud but not at +1, the twins are tied loosely: the closer R is to +1, the tighter the tie. This is one way to make a group of values move as one, for example to share weights between symmetric parts of a neural network whose weights are values in the bag.
-
-### Puzzle 4.1: Locked twins
-
-Values that commute are linked through their product. Here Z2 = +1, so X1 and X1Z2 are locked twins (their product is Z2). So are Y1 and Y1Z2, and Z1 and Z1Z2. They are outlined.
-
-Turn qubit 1 however you like: make Y1 = -1, and watch the twins.
-
-- **Board shows:** all 15 values.
-- **Start:** Z2 = +1.000, Z1 = +0.707, Z1Z2 = +0.707, X1 = +0.707, X1Z2 = +0.707.
-- **Outlined:** X1, X1Z2, Y1, Y1Z2, Z1, Z1Z2.
-- **Buttons:**
-  1. *ry(-pi/4) on qubit 1*: turn about Y1 by -0.25 pi. Can move: Z1, Z1Z2, Z1X2, Z1Y2, X1, X1Z2, X1X2, X1Y2. Discs: (Z1, X1), (Z1Z2, X1Z2), (Z1X2, X1X2), (Z1Y2, X1Y2).
-  2. *rx(pi/2) on qubit 1*: turn about X1 by +0.5 pi. Can move: Z1, Z1Z2, Z1X2, Z1Y2, Y1, Y1Z2, Y1X2, Y1Y2. Discs: (Z1, Y1), (Z1Z2, Y1Z2), (Z1X2, Y1X2), (Z1Y2, Y1Y2).
-- **Goal:** Y1 = -1 (within 0.05).
-- **A solution:** buttons 1, 2. Afterwards: Z2 = +1.000, Y1 = -1.000, Y1Z2 = -1.000.
-- **What it shows:** Every twin pair stayed equal, whatever you did to qubit 1. A turn whose pole commutes with Z2 moves both twins the same way.
-
-### Puzzle 4.2: Untying
-
-Only a turn whose pole anticommutes with Z2 can loosen the lock, and that means turning qubit 2.
-
-Make X1Z2 = 0 while keeping X1 = 0.707.
-
-- **Board shows:** all 15 values.
-- **Start:** Z2 = +1.000, Z1 = +0.707, Z1Z2 = +0.707, X1 = +0.707, X1Z2 = +0.707.
-- **Outlined:** X1, X1Z2, Y1, Y1Z2, Z1, Z1Z2.
-- **Buttons:**
-  1. *ry(pi/4) on qubit 1*: turn about Y1 by +0.25 pi. Can move: Z1, Z1Z2, Z1X2, Z1Y2, X1, X1Z2, X1X2, X1Y2. Discs: (Z1, X1), (Z1Z2, X1Z2), (Z1X2, X1X2), (Z1Y2, X1Y2).
-  2. *ry(pi/4) on qubit 2*: turn about Y2 by +0.25 pi. Can move: Z2, X2, Z1Z2, Z1X2, X1Z2, X1X2, Y1Z2, Y1X2. Discs: (Z2, X2), (Z1Z2, Z1X2), (X1Z2, X1X2), (Y1Z2, Y1X2).
-- **Goal:** X1 = +0.707, X1Z2 = +0 (within 0.05).
-- **A solution:** buttons 2, 2. Afterwards: X2 = +1.000, Z1 = +0.707, Z1X2 = +0.707, X1 = +0.707, X1X2 = +0.707.
-- **What it shows:** Turning qubit 2 moved Z2 away from +1 and the twins came apart. Halfway, with Z2 = 0.707, they were tied loosely: X1Z2 was 0.707 times X1.
-
-## 5. Discs with correlations as poles
-
-Any word can be a pole, including correlations such as Y1Z2. Their discs mix single-qubit values with correlations, so turns about them move certainty between single qubits and correlations. This is how gates create and remove entanglement. The familiar two-qubit gates are made of such turns: cz is a quarter turn about Z1Z2 (backwards) together with quarter turns about Z1 and Z2; cx with qubit 1 as control is the same with Z1X2, Z1 and X2.
-
-### Puzzle 5.1: Turning entanglement off
-
-Any word can be a pole. A turn about Y1Z2 turns the discs (Z1Z2, X1) and (X2, Y1Y2), and two more: hover to see them.
-
-Start from the Bell state and make X1 = X2 = +1.
-
-- **Board shows:** all 15 values.
-- **Start:** Z1Z2 = +1.000, X1X2 = +1.000, Y1Y2 = -1.000.
-- **Buttons:**
-  1. *turn about Y1Z2*: turn about Y1Z2 by +0.25 pi. Can move: X2, Y2, Z1, Z1Z2, X1, X1Z2, Y1X2, Y1Y2. Discs: (X2, Y1Y2), (Y2, Y1X2), (Z1, X1Z2), (Z1Z2, X1).
-  2. *ry(pi/4) on qubit 1*: turn about Y1 by +0.25 pi. Can move: Z1, Z1Z2, Z1X2, Z1Y2, X1, X1Z2, X1X2, X1Y2. Discs: (Z1, X1), (Z1Z2, X1Z2), (Z1X2, X1X2), (Z1Y2, X1Y2).
-  3. *ry(pi/4) on qubit 2*: turn about Y2 by +0.25 pi. Can move: Z2, X2, Z1Z2, Z1X2, X1Z2, X1X2, Y1Z2, Y1X2. Discs: (Z2, X2), (Z1Z2, Z1X2), (X1Z2, X1X2), (Y1Z2, Y1X2).
+  1. *X on qubit 1*: turn about X1 by +1 pi. Can move: Z1, Z1Z2, Z1X2. Discs: (Z1, Y1), (Z1Z2, Y1Z2), (Z1X2, Y1X2).
+  2. *H on qubit 1*: turn about (X1 + Z1)/sqrt2 by +1 pi. Can move: Z1, Z1Z2, Z1X2, X1, X1Z2, X1X2.
+  3. *H on qubit 2*: turn about (X2 + Z2)/sqrt2 by +1 pi. Can move: Z2, X2, Z1Z2, Z1X2, X1Z2, X1X2.
+  4. *X on qubit 2*: turn about X2 by +1 pi. Can move: Z2, Z1Z2, X1Z2. Discs: (Z2, Y2), (Z1Z2, Z1Y2), (X1Z2, X1Y2).
 - **Goal:** X1 = +1, X2 = +1 (within 0.05).
-- **A solution:** buttons 1, 1. Afterwards: X2 = +1.000, X1 = +1.000, X1X2 = +1.000.
-- **What it shows:** The certainty moved from correlations into the single qubits: the pair is no longer entangled. X1X2 commutes with the pole, so it stayed at +1.
+- **A solution:** buttons 2, 3. Afterwards: X1 = +1.000, X2 = +1.000, X1X2 = +1.000.
+- **What it shows:** Z1Z2 moved to X1Z2 and then to X1X2: the certainty travelled across the grid. But H alone can't explore the whole grid. For that, the qubits need to talk to each other.
 
-### Puzzle 5.2: Turning entanglement on
+### Puzzle 2.3: Plus and minus
 
-Start with X1 = Z2 = +1. A turn about Z1X2 has discs (X1, Y1X2) and (Z2, Z1Y2).
+Make qubit 1 |-⟩ (top circle white) and qubit 2 |+⟩ (top circle black).
 
-Make every single-qubit value 0: aim for Y1X2 = +1 and Z1Y2 = -1.
+- **Board shows:** Z1, X1, Z2, X2, Z1Z2, X1X2, Z1X2, X1Z2 only.
+- **Start:** Z1 = +1.000, Z2 = +1.000, Z1Z2 = +1.000.
+- **Buttons:**
+  1. *X on qubit 1*: turn about X1 by +1 pi. Can move: Z1, Z1Z2, Z1X2. Discs: (Z1, Y1), (Z1Z2, Y1Z2), (Z1X2, Y1X2).
+  2. *Z on qubit 1*: turn about Z1 by +1 pi. Can move: X1, X1Z2, X1X2. Discs: (X1, Y1), (X1Z2, Y1Z2), (X1X2, Y1X2).
+  3. *H on qubit 1*: turn about (X1 + Z1)/sqrt2 by +1 pi. Can move: Z1, Z1Z2, Z1X2, X1, X1Z2, X1X2.
+  4. *H on qubit 2*: turn about (X2 + Z2)/sqrt2 by +1 pi. Can move: Z2, X2, Z1Z2, Z1X2, X1Z2, X1X2.
+- **Goal:** X1 = -1, X2 = +1 (within 0.05).
+- **A solution:** buttons 3, 2, 4. Afterwards: X1 = -1.000, X2 = +1.000, X1X2 = -1.000.
+- **What it shows:** Now the top answers are certain to disagree, so X1X2 is white.
+
+## 4. Making qubits talk to each other
+
+When programming quantum computers, our goal is to guide the limited certainty of the qubits on a journey from input to output. For that we need gates that act on more than one qubit at once: controlled gates. One of the most important is the controlled-Z, or CZ. There are three ways to explain what it does. They seem to say quite different things, but they are all equally true.
+
+### Puzzle 3.1: CZ as a switch
+
+One way to explain CZ: it looks at the bottom circle of qubit 1. If it is white, CZ does a Z to qubit 2. If it is black, it does nothing. Qubit 1 acts like a switch.
+
+Here qubit 1's bottom circle is white, and qubit 2 is |+⟩. Use CZ to make qubit 2's top circle white.
+
+- **Board shows:** Z1, X1, Z2, X2, Z1Z2, X1X2, Z1X2, X1Z2 only.
+- **Start:** Z1 = -1.000, X2 = +1.000, Z1X2 = -1.000.
+- **Buttons:**
+  1. *CZ*: turn about Z1Z2 by -0.5 pi and turn about Z1 by +0.5 pi and turn about Z2 by +0.5 pi. Can move: X2, Z1X2, X1, X1Z2, X1X2.
+- **Goal:** X2 = -1 (within 0.05).
+- **A solution:** buttons 1. Afterwards: Z1 = -1.000, X2 = -1.000, Z1X2 = +1.000.
+- **What it shows:** The switch was on, so qubit 2 got a Z.
+
+### Puzzle 3.2: The other way round
+
+A second explanation is exactly the same, with the roles reversed: qubit 2's bottom circle is the switch, and qubit 1 might get a Z.
+
+Here qubit 2's bottom circle is white and qubit 1 is |+⟩. Make qubit 1's top circle white.
+
+- **Board shows:** Z1, X1, Z2, X2, Z1Z2, X1X2, Z1X2, X1Z2 only.
+- **Start:** X1 = +1.000, Z2 = -1.000, X1Z2 = -1.000.
+- **Buttons:**
+  1. *CZ*: turn about Z1Z2 by -0.5 pi and turn about Z1 by +0.5 pi and turn about Z2 by +0.5 pi. Can move: X2, Z1X2, X1, X1Z2, X1X2.
+- **Goal:** X1 = -1 (within 0.05).
+- **A solution:** buttons 1. Afterwards: X1 = -1.000, Z2 = -1.000, X1Z2 = +1.000.
+- **What it shows:** It is the exact same CZ, interpreted in the completely opposite way.
+
+### Puzzle 3.3: CZ moves circles
+
+The third explanation is quite different: CZ simply moves circles around. It swaps X1 with X1Z2 on the left, and X2 with Z1X2 on the right.
+
+Both qubits are |+⟩. Use CZ to move their certainty into the correlations.
+
+- **Board shows:** Z1, X1, Z2, X2, Z1Z2, X1X2, Z1X2, X1Z2 only.
+- **Start:** X1 = +1.000, X2 = +1.000, X1X2 = +1.000.
+- **Buttons:**
+  1. *CZ*: turn about Z1Z2 by -0.5 pi and turn about Z1 by +0.5 pi and turn about Z2 by +0.5 pi. Can move: X2, Z1X2, X1, X1Z2, X1X2.
+- **Goal:** X1Z2 = +1, Z1X2 = +1 (within 0.05).
+- **A solution:** buttons 1. Afterwards: Z1X2 = +1.000, X1Z2 = +1.000.
+- **What it shows:** All the certainty is now in correlations: the qubits are entangled. But look at X1X2 at the very top. It went from black to grey, and nothing on this board explains where it went. Keep that mystery in mind for the next chapter.
+
+### Puzzle 3.4: Make a Bell pair
+
+Now put it all together. Starting from |00⟩, make the two qubits certain to agree on both their bottom answers and their top answers, while each answer on its own is random.
+
+- **Board shows:** Z1, X1, Z2, X2, Z1Z2, X1X2, Z1X2, X1Z2 only.
+- **Start:** Z1 = +1.000, Z2 = +1.000, Z1Z2 = +1.000.
+- **Buttons:**
+  1. *H on qubit 1*: turn about (X1 + Z1)/sqrt2 by +1 pi. Can move: Z1, Z1Z2, Z1X2, X1, X1Z2, X1X2.
+  2. *H on qubit 2*: turn about (X2 + Z2)/sqrt2 by +1 pi. Can move: Z2, X2, Z1Z2, Z1X2, X1Z2, X1X2.
+  3. *CZ*: turn about Z1Z2 by -0.5 pi and turn about Z1 by +0.5 pi and turn about Z2 by +0.5 pi. Can move: X2, Z1X2, X1, X1Z2, X1X2.
+- **Goal:** Z1Z2 = +1, X1X2 = +1 (within 0.05).
+- **A solution:** buttons 1, 2, 3, 2. Afterwards: Z1Z2 = +1.000, X1X2 = +1.000.
+- **What it shows:** This is a Bell state, one of the most famous entangled states. CZ moved certainty into X1Z2 and Z1X2, and the final H swapped them into Z1Z2 and X1X2.
+
+## 5. The full grid
+
+Eight circles don't fully describe a pair of qubits. For a complete description, each qubit needs a third question, Y, and so a third circle. With all the agreements and disagreements between them, two qubits need a grid of 15 circles. The S gate is a quarter turn that moves a qubit's top circle (X) into its new Y circle.
+
+### Puzzle 4.1: The third question
+
+Here is the full grid of 15 circles. Each qubit has gained a third circle, Y1 and Y2, above the other two.
+
+Qubit 1 is |+⟩. The S gate moves its X circle into its Y circle. Make Y1 black.
 
 - **Board shows:** all 15 values.
 - **Start:** Z2 = +1.000, X1 = +1.000, X1Z2 = +1.000.
 - **Buttons:**
-  1. *turn about Z1X2*: turn about Z1X2 by +0.25 pi. Can move: Z2, Y2, Z1Z2, Z1Y2, X1, X1X2, Y1, Y1X2. Discs: (Z2, Z1Y2), (Y2, Z1Z2), (X1, Y1X2), (X1X2, Y1).
-  2. *ry(pi/4) on qubit 1*: turn about Y1 by +0.25 pi. Can move: Z1, Z1Z2, Z1X2, Z1Y2, X1, X1Z2, X1X2, X1Y2. Discs: (Z1, X1), (Z1Z2, X1Z2), (Z1X2, X1X2), (Z1Y2, X1Y2).
-- **Goal:** Y1X2 = +1, Z1Y2 = -1 (within 0.05).
-- **A solution:** buttons 1, 1. Afterwards: Z1Y2 = -1.000, X1Z2 = +1.000, Y1X2 = +1.000.
-- **What it shows:** X1 moved into Y1X2 and Z2 into Z1Y2. X1Z2 commutes with the pole and stayed at +1. Now all of the budget is in correlations: the pair is fully entangled.
+  1. *S on qubit 1*: turn about Z1 by +0.5 pi. Can move: X1, X1Z2, X1X2, X1Y2, Y1, Y1Z2, Y1X2, Y1Y2. Discs: (X1, Y1), (X1Z2, Y1Z2), (X1X2, Y1X2), (X1Y2, Y1Y2).
+  2. *H on qubit 1*: turn about (X1 + Z1)/sqrt2 by +1 pi. Can move: Z1, Z1Z2, Z1X2, Z1Y2, X1, X1Z2, X1X2, X1Y2, Y1, Y1Z2, Y1X2, Y1Y2.
+- **Goal:** Y1 = +1 (within 0.05).
+- **A solution:** buttons 1. Afterwards: Z2 = +1.000, Y1 = +1.000, Y1Z2 = +1.000.
+- **What it shows:** S moved the certainty from X1 to Y1. Two S gates make a Z.
 
-### Puzzle 5.3: A cz is three turns
+### Puzzle 4.2: Solve the CZ mystery
 
-The cz gate is three quarter turns done together: about Z1Z2 (backwards), about Z1 and about Z2.
+In chapter 4, CZ turned X1X2 grey, and the small board couldn't say why. With the full grid we can.
 
-Use them to build the cluster state from Hello Qubits: X1Z2 = Z1X2 = +1.
-
-- **Board shows:** all 15 values.
-- **Start:** X2 = +1.000, X1 = +1.000, X1X2 = +1.000.
-- **Buttons:**
-  1. *quarter turn back about Z1Z2*: turn about Z1Z2 by -0.5 pi. Can move: X2, Y2, Z1X2, Z1Y2, X1, X1Z2, Y1, Y1Z2. Discs: (X2, Z1Y2), (Y2, Z1X2), (X1, Y1Z2), (X1Z2, Y1).
-  2. *quarter turn about Z1*: turn about Z1 by +0.5 pi. Can move: X1, X1Z2, X1X2, X1Y2, Y1, Y1Z2, Y1X2, Y1Y2. Discs: (X1, Y1), (X1Z2, Y1Z2), (X1X2, Y1X2), (X1Y2, Y1Y2).
-  3. *quarter turn about Z2*: turn about Z2 by +0.5 pi. Can move: X2, Y2, Z1X2, Z1Y2, X1X2, X1Y2, Y1X2, Y1Y2. Discs: (X2, Y2), (Z1X2, Z1Y2), (X1X2, X1Y2), (Y1X2, Y1Y2).
-- **Goal:** X1Z2 = +1, Z1X2 = +1 (within 0.05).
-- **A solution:** buttons 1, 2, 3. Afterwards: Z1X2 = +1.000, X1Z2 = +1.000, Y1Y2 = +1.000.
-- **What it shows:** The order doesn't matter, because these three poles commute. Every two-qubit gate can be described as turns, some of them about correlation poles.
-
-## 6. Pushes (for designers)
-
-This chapter is for people designing learning rules or other methods that treat the values as numbers to adjust. Such methods often ask for a push: make value P a little smaller, and let everything else follow however it must. A push is not a gate. It is what a learning rule asks for, and to carry it out on a device it has to be turned into turns (chapter 7) or done by expensive methods such as quantum imaginary time evolution. Target-based programming (such as the Motte model) works with turns and targets, not pushes. But pushes show clearly how the whole bag is linked. When P is pushed, each value Q moves in proportion to the covariance of P and Q, which is 1/2 <PQ + QP> - <P><Q>. It has three cases. Q is P itself: 1 - P squared (saturation: values near +1 or -1 hardly move). P and Q commute: <PQ> - <P><Q> (twins: if their product is loud, Q follows P). P and Q anticommute: -<P><Q> (discs: they compete for the disc's budget). So turns link anticommuting values, and pushes link commuting values through their products and make anticommuting values compete.
-
-### Puzzle 6.1: Push and follow
-
-A push is not a gate. It asks one value to change and lets the rest follow however they must. Hover over a push button: each value shows how strongly it follows (its covariance with the pushed value).
-
-Push X1 down to -0.3.
+These qubits are both certain about Y, so Y1Y2 is black and X1X2 is grey. Press CZ and watch X1X2.
 
 - **Board shows:** all 15 values.
-- **Start:** Z2 = +0.600, Z1 = +0.600, Z1Z2 = +1.000, X1X2 = +0.800, Y1Y2 = -0.800.
+- **Start:** Y2 = +1.000, Y1 = +1.000, Y1Y2 = +1.000.
+- **Outlined:** X1X2, Y1Y2.
 - **Buttons:**
-  1. *push X1 down*: push X1 down (imaginary-time steps, total 0.05). At the start, values follow with covariance: X2 +0.80, X1 +1.00, X1Z2 +0.60.
-  2. *push X1 up*: push X1 up (imaginary-time steps, total 0.05). At the start, values follow with covariance: X2 +0.80, X1 +1.00, X1Z2 +0.60.
-- **Goal:** X1 = -0.3 (within 0.05).
-- **A solution:** buttons 1, 1, 1. Afterwards: Z2 = +0.600, X2 = -0.233, Z1 = +0.574, Z1Z2 = +0.957, X1 = -0.292, X1Z2 = -0.175, X1X2 = +0.800, Y1Y2 = -0.765.
-- **What it shows:** At the start, X2 followed at 0.8 of the rate and X1Z2 at 0.6. X1 commutes with both, and their products with X1 (X1X2 = 0.8 and Z2 = 0.6) are loud. For commuting values the covariance is <PQ> - <P><Q>.
-- **More:** The start state is sqrt(0.8)|00> + sqrt(0.2)|11>: Z1 = Z2 = 0.6, Z1Z2 = 1, X1X2 = 0.8, Y1Y2 = -0.8, all else 0. X1 is 0 and anticommutes with Z1, so -<X1><Z1> = 0 and Z1 doesn't move at first.
+  1. *CZ*: turn about Z1Z2 by -0.5 pi and turn about Z1 by +0.5 pi and turn about Z2 by +0.5 pi. Can move: X2, Y2, Z1X2, Z1Y2, X1, X1Z2, X1X2, X1Y2, Y1, Y1Z2, Y1X2, Y1Y2.
+- **Goal:** X1X2 = +1 (within 0.05).
+- **A solution:** buttons 1. Afterwards: Z1Y2 = +1.000, X1X2 = +1.000, Y1Z2 = +1.000.
+- **What it shows:** CZ also swaps X1X2 with Y1Y2. That is the mystery solved: the top circle of the small board was being swapped with a circle that the small board didn't show.
 
-### Puzzle 6.2: Push and compete
+## 6. Beyond Clifford, beyond two qubits
 
-One qubit with X1 = Z1 = 0.707.
+Every gate so far is a Clifford gate: it only swaps circles or flips them between black and white. Clifford gates are key to moving information around in quantum computers, and to error correction. But for full quantum computation we need circles that are 'mostly black' or 'a bit biased towards white': non-Clifford gates such as T. And for more qubits we need many more circles: 63 for three qubits, 255 for four, 4^n - 1 for n.
 
-Push Z1 up to 0.9 and watch X1.
+### Puzzle 5.1: Shades of grey
 
-- **Board shows:** Z1, X1, Y1 only.
-- **Start:** Z1 = +0.707, X1 = +0.707.
-- **Buttons:**
-  1. *push Z1 up*: push Z1 up (imaginary-time steps, total 0.15). At the start, values follow with covariance: Z1 +0.50, X1 -0.50.
-- **Goal:** Z1 = +0.9 (within 0.05).
-- **A solution:** buttons 1, 1, 1. Afterwards: Z1 = +0.946, X1 = +0.325.
-- **What it shows:** X1 fell as Z1 rose: anticommuting values compete for their disc's budget (covariance -<P><Q>). Z1 also slowed as it neared +1: that is saturation (covariance 1 - P squared).
+T is a non-Clifford gate: an eighth of a turn, half of an S. Tdg turns the other way.
 
-## 7. Getting the change you want
+Qubit 1 is |+⟩. Press T once and look at X1 and Y1: neither black nor white, but mostly black. The certainty has been spread out.
 
-Usually you don't want to turn a particular disc: you want some values to change. A small turn by angle theta about a pole G moves any value Q that anticommutes with G by theta times the value of their product (up to sign). So a value can only move through a pole whose product with it is non-zero; if every available pole gives a product of 0, the value is frozen. With a limited set of poles, some changes can be reached exactly, some partly, some not at all. Target-based programming, such as the Motte model, lets you state the values you want (absolute, or relative to the current ones) and leave the others free; the device finds the closest change it can make with the turns it has.
-
-### Puzzle 7.1: Frozen
-
-A small turn about a pole moves a value by the value of their product. In a Bell state every single-qubit value is 0, so turns on one qubit have nothing to work with.
-
-Make X1 = 0.707.
+Make Y1 black.
 
 - **Board shows:** all 15 values.
-- **Start:** Z1Z2 = +1.000, X1X2 = +1.000, Y1Y2 = -1.000.
+- **Start:** Z2 = +1.000, X1 = +1.000, X1Z2 = +1.000.
 - **Buttons:**
-  1. *ry(pi/4) on qubit 1*: turn about Y1 by +0.25 pi. Can move: Z1, Z1Z2, Z1X2, Z1Y2, X1, X1Z2, X1X2, X1Y2. Discs: (Z1, X1), (Z1Z2, X1Z2), (Z1X2, X1X2), (Z1Y2, X1Y2).
-  2. *rx(pi/4) on qubit 1*: turn about X1 by +0.25 pi. Can move: Z1, Z1Z2, Z1X2, Z1Y2, Y1, Y1Z2, Y1X2, Y1Y2. Discs: (Z1, Y1), (Z1Z2, Y1Z2), (Z1X2, Y1X2), (Z1Y2, Y1Y2).
-  3. *ry(pi/4) on qubit 2*: turn about Y2 by +0.25 pi. Can move: Z2, X2, Z1Z2, Z1X2, X1Z2, X1X2, Y1Z2, Y1X2. Discs: (Z2, X2), (Z1Z2, Z1X2), (X1Z2, X1X2), (Y1Z2, Y1X2).
-  4. *rx(pi/4) on qubit 2*: turn about X2 by +0.25 pi. Can move: Z2, Y2, Z1Z2, Z1Y2, X1Z2, X1Y2, Y1Z2, Y1Y2. Discs: (Z2, Y2), (Z1Z2, Z1Y2), (X1Z2, X1Y2), (Y1Z2, Y1Y2).
-  5. *turn about Y1Z2*: turn about Y1Z2 by +0.25 pi. Can move: X2, Y2, Z1, Z1Z2, X1, X1Z2, Y1X2, Y1Y2. Discs: (X2, Y1Y2), (Y2, Y1X2), (Z1, X1Z2), (Z1Z2, X1).
-- **Goal:** X1 = +0.707 (within 0.05).
-- **A solution:** buttons 5. Afterwards: X2 = +0.707, Z1Z2 = +0.707, X1 = +0.707, X1X2 = +1.000, Y1Y2 = -0.707.
-- **What it shows:** Only the turn about Y1Z2 could do it: its product with X1 is Z1Z2, which is +1. Poles on qubit 1 give products that are single-qubit values (all 0 here), and poles on qubit 2 commute with X1.
+  1. *T on qubit 1*: turn about Z1 by +0.25 pi. Can move: X1, X1Z2, X1X2, X1Y2, Y1, Y1Z2, Y1X2, Y1Y2. Discs: (X1, Y1), (X1Z2, Y1Z2), (X1X2, Y1X2), (X1Y2, Y1Y2).
+  2. *Tdg on qubit 1*: turn about Z1 by -0.25 pi. Can move: X1, X1Z2, X1X2, X1Y2, Y1, Y1Z2, Y1X2, Y1Y2. Discs: (X1, Y1), (X1Z2, Y1Z2), (X1X2, Y1X2), (X1Y2, Y1Y2).
+- **Goal:** Y1 = +1 (within 0.05).
+- **A solution:** buttons 1, 1. Afterwards: Z2 = +1.000, Y1 = +1.000, Y1Z2 = +1.000.
+- **What it shows:** Two T gates make an S. Non-Clifford gates let us spread certainty out, swish it around the grid, and recombine it in new and unexpected ways.
 
-### Puzzle 7.2: Asking for a change
+### Puzzle 5.2: Beyond two qubits
 
-Instead of choosing turns, you can state a target and let the device find the turns. Each button asks for X1 to rise by 0.25, leaving every other value free. They differ in which poles the device may use.
+Two qubits need 15 circles. Three qubits need a cube of 63. Four need a hypercube of 255, and n qubits need 4^n - 1. The information grows exponentially.
 
-Reach X1 = 0.5.
+So pictures like this one only work for small numbers of qubits. If we could easily picture a large quantum computer, we could easily simulate it, and there'd be no need to build one.
 
-- **Board shows:** all 15 values.
-- **Start:** Z1Z2 = +1.000, X1X2 = +1.000, Y1Y2 = -1.000.
-- **Buttons:**
-  1. *X1 up 0.25: turns on single qubits*: target: change X1 by +0.25, others free; the device may turn about X1, Y1, Z1, X2, Y2, Z2.
-  2. *X1 up 0.25: also Y1Z2*: target: change X1 by +0.25, others free; the device may turn about X1, Y1, Z1, X2, Y2, Z2, Y1Z2.
-- **Goal:** X1 = +0.5 (within 0.05).
-- **A solution:** buttons 2, 2. Afterwards: X2 = +0.497, Z1Z2 = +0.868, X1 = +0.497, X1X2 = +1.000, Y1Y2 = -0.868.
-- **What it shows:** With single-qubit poles the device could do nothing, because X1 was frozen. With Y1Z2 allowed it found a turn. This is the idea behind target-based quantum programming, such as the Motte model: say what values you want and which turns are allowed, and let the device work out the gates.
-
-### Puzzle 7.3: Sandbox
-
-All the turns from this tutorial, to play with. Hover over a button to see its discs.
-
-That's the end of the tutorial. Press Menu to go back.
+By guiding information through this huge space, quantum computers can find routes from input to output that are impossible on a normal computer. But when you are starting out, two qubits are plenty. Play freely with all the gates.
 
 - **Board shows:** all 15 values.
 - **Start:** Z2 = +1.000, Z1 = +1.000, Z1Z2 = +1.000.
 - **Buttons:**
-  1. *h on qubit 1*: turn about (X1 + Z1)/sqrt2 by +1 pi. Can move: Z1, Z1Z2, Z1X2, Z1Y2, X1, X1Z2, X1X2, X1Y2, Y1, Y1Z2, Y1X2, Y1Y2.
-  2. *h on qubit 2*: turn about (X2 + Z2)/sqrt2 by +1 pi. Can move: Z2, X2, Y2, Z1Z2, Z1X2, Z1Y2, X1Z2, X1X2, X1Y2, Y1Z2, Y1X2, Y1Y2.
-  3. *ry(pi/4) on qubit 1*: turn about Y1 by +0.25 pi. Can move: Z1, Z1Z2, Z1X2, Z1Y2, X1, X1Z2, X1X2, X1Y2. Discs: (Z1, X1), (Z1Z2, X1Z2), (Z1X2, X1X2), (Z1Y2, X1Y2).
-  4. *ry(pi/4) on qubit 2*: turn about Y2 by +0.25 pi. Can move: Z2, X2, Z1Z2, Z1X2, X1Z2, X1X2, Y1Z2, Y1X2. Discs: (Z2, X2), (Z1Z2, Z1X2), (X1Z2, X1X2), (Y1Z2, Y1X2).
-  5. *rx(pi/4) on qubit 1*: turn about X1 by +0.25 pi. Can move: Z1, Z1Z2, Z1X2, Z1Y2, Y1, Y1Z2, Y1X2, Y1Y2. Discs: (Z1, Y1), (Z1Z2, Y1Z2), (Z1X2, Y1X2), (Z1Y2, Y1Y2).
-  6. *rx(pi/4) on qubit 2*: turn about X2 by +0.25 pi. Can move: Z2, Y2, Z1Z2, Z1Y2, X1Z2, X1Y2, Y1Z2, Y1Y2. Discs: (Z2, Y2), (Z1Z2, Z1Y2), (X1Z2, X1Y2), (Y1Z2, Y1Y2).
-  7. *turn about Y1Z2*: turn about Y1Z2 by +0.25 pi. Can move: X2, Y2, Z1, Z1Z2, X1, X1Z2, Y1X2, Y1Y2. Discs: (X2, Y1Y2), (Y2, Y1X2), (Z1, X1Z2), (Z1Z2, X1).
-  8. *turn about Z1X2*: turn about Z1X2 by +0.25 pi. Can move: Z2, Y2, Z1Z2, Z1Y2, X1, X1X2, Y1, Y1X2. Discs: (Z2, Z1Y2), (Y2, Z1Z2), (X1, Y1X2), (X1X2, Y1).
-  9. *cz*: turn about Z1Z2 by -0.5 pi and turn about Z1 by +0.5 pi and turn about Z2 by +0.5 pi. Can move: X2, Y2, Z1X2, Z1Y2, X1, X1Z2, X1X2, X1Y2, Y1, Y1Z2, Y1X2, Y1Y2.
-  10. *push X1 down*: push X1 down (imaginary-time steps, total 0.05). At the start, values follow with covariance: X1 +1.00, X1Z2 +1.00.
+  1. *X on qubit 1*: turn about X1 by +1 pi. Can move: Z1, Z1Z2, Z1X2, Z1Y2, Y1, Y1Z2, Y1X2, Y1Y2. Discs: (Z1, Y1), (Z1Z2, Y1Z2), (Z1X2, Y1X2), (Z1Y2, Y1Y2).
+  2. *Z on qubit 1*: turn about Z1 by +1 pi. Can move: X1, X1Z2, X1X2, X1Y2, Y1, Y1Z2, Y1X2, Y1Y2. Discs: (X1, Y1), (X1Z2, Y1Z2), (X1X2, Y1X2), (X1Y2, Y1Y2).
+  3. *H on qubit 1*: turn about (X1 + Z1)/sqrt2 by +1 pi. Can move: Z1, Z1Z2, Z1X2, Z1Y2, X1, X1Z2, X1X2, X1Y2, Y1, Y1Z2, Y1X2, Y1Y2.
+  4. *S on qubit 1*: turn about Z1 by +0.5 pi. Can move: X1, X1Z2, X1X2, X1Y2, Y1, Y1Z2, Y1X2, Y1Y2. Discs: (X1, Y1), (X1Z2, Y1Z2), (X1X2, Y1X2), (X1Y2, Y1Y2).
+  5. *T on qubit 1*: turn about Z1 by +0.25 pi. Can move: X1, X1Z2, X1X2, X1Y2, Y1, Y1Z2, Y1X2, Y1Y2. Discs: (X1, Y1), (X1Z2, Y1Z2), (X1X2, Y1X2), (X1Y2, Y1Y2).
+  6. *CZ*: turn about Z1Z2 by -0.5 pi and turn about Z1 by +0.5 pi and turn about Z2 by +0.5 pi. Can move: X2, Y2, Z1X2, Z1Y2, X1, X1Z2, X1X2, X1Y2, Y1, Y1Z2, Y1X2, Y1Y2.
+  7. *X on qubit 2*: turn about X2 by +1 pi. Can move: Z2, Y2, Z1Z2, Z1Y2, X1Z2, X1Y2, Y1Z2, Y1Y2. Discs: (Z2, Y2), (Z1Z2, Z1Y2), (X1Z2, X1Y2), (Y1Z2, Y1Y2).
+  8. *Z on qubit 2*: turn about Z2 by +1 pi. Can move: X2, Y2, Z1X2, Z1Y2, X1X2, X1Y2, Y1X2, Y1Y2. Discs: (X2, Y2), (Z1X2, Z1Y2), (X1X2, X1Y2), (Y1X2, Y1Y2).
+  9. *H on qubit 2*: turn about (X2 + Z2)/sqrt2 by +1 pi. Can move: Z2, X2, Y2, Z1Z2, Z1X2, Z1Y2, X1Z2, X1X2, X1Y2, Y1Z2, Y1X2, Y1Y2.
+  10. *S on qubit 2*: turn about Z2 by +0.5 pi. Can move: X2, Y2, Z1X2, Z1Y2, X1X2, X1Y2, Y1X2, Y1Y2. Discs: (X2, Y2), (Z1X2, Z1Y2), (X1X2, X1Y2), (Y1X2, Y1Y2).
+  11. *T on qubit 2*: turn about Z2 by +0.25 pi. Can move: X2, Y2, Z1X2, Z1Y2, X1X2, X1Y2, Y1X2, Y1Y2. Discs: (X2, Y2), (Z1X2, Z1Y2), (X1X2, X1Y2), (Y1X2, Y1Y2).
 - **Goal:** none, explore.
 
 ## Summary

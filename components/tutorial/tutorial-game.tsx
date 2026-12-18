@@ -25,7 +25,6 @@ import { smoothstep } from '@/lib/palette'
 import { GOAL_TOL, flatten, type Tutorial } from '@/lib/tutorial'
 import { NavButtons } from '@/components/nav-buttons'
 import { TutorialBoard } from './board'
-import { DiscView } from './disc-view'
 
 const ANIM_MS = 700
 
@@ -176,9 +175,6 @@ export function TutorialGame({ data }: { data: Tutorial }) {
   }, [idx, list.length, load])
 
   const hoverAction = hover !== null ? puzzle.buttons[hover] : null
-  const hoverIsGate = hoverAction !== null && isGateAction(hoverAction)
-  const shownPole = hoverIsGate ? (singlePole(hoverAction) ?? '') : discPole
-  const multiPole = hoverIsGate && singlePole(hoverAction) === null
 
   const goalEntries = Object.entries(puzzle.goal)
   const goalText =
@@ -187,7 +183,6 @@ export function TutorialGame({ data }: { data: Tutorial }) {
         ? 'Goal: explore'
         : 'Goal: explore, then press Next'
       : `Goal: ${goalEntries.map(([w, v]) => `${wordName(w)} = ${signed(v)}`).join(',  ')}`
-  const sumSquares = WORDS.reduce((s, w) => s + vals[w] * vals[w], 0)
 
   return (
     <div className="flex min-h-dvh flex-col bg-bg lg:flex-row">
@@ -230,6 +225,19 @@ export function TutorialGame({ data }: { data: Tutorial }) {
             {chapter.title}
             <span className="ml-3">{`(${idx + 1} / ${list.length})`}</span>
           </p>
+          {data.source && (
+            <p className="text-xs text-muted">
+              {'Based on '}
+              <a
+                href={data.source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-label underline underline-offset-2 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hover"
+              >
+                {data.source.label}
+              </a>
+            </p>
+          )}
         </header>
 
         <div className="flex flex-col gap-3 text-sm leading-relaxed text-label" aria-live="polite">
@@ -248,14 +256,9 @@ export function TutorialGame({ data }: { data: Tutorial }) {
         <div className="mt-auto flex flex-col gap-4">
           <div className="flex flex-col gap-1">
             <p className="text-sm text-win">{goalText}</p>
-            <p className="text-xs text-label">
-              {`Moves: ${moves}`}
-              <span className="ml-4">{`Sum of squares of all 15 values: ${sumSquares.toFixed(2)}`}</span>
-            </p>
+            <p className="text-xs text-label">{`Moves: ${moves}`}</p>
             {status && <p className="text-xs text-hover">{status}</p>}
           </div>
-
-          <DiscView pole={shownPole} multiPole={multiPole} visible={visible} vals={vals} />
 
           <NavButtons
             onBack={() => load(idx - 1)}

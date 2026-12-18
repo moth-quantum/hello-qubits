@@ -112,7 +112,7 @@ def write_md(data):
     L.append(data['intro'] + "\n")
     L.append("""## How to use this file
 
-- **Playing the game:** run Hello Qubits and choose *Interdependency tutorial* on the title screen. Each puzzle below is one screen.
+- **Playing the game:** run Hello Qubits and choose *Hello Quantum tutorial* on the title screen. Each puzzle below is one screen.
 - **Reading it:** each puzzle gives the starting values, the buttons and exactly what each does, the goal, a solution, and what it shows. Every number here was produced by the simulator in `tools/tutorial_engine.py`, which does exactly what the game does.
 - **Teaching from it (people or AI tutors):** take one puzzle at a time. Before revealing what happens, ask the learner to predict it. Don't invent numbers: compute them with `tools/tutorial_engine.py` (needs only numpy), or use the ones given here.
 

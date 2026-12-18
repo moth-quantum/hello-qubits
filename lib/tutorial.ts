@@ -23,6 +23,7 @@ export interface TutorialChapter {
 export interface Tutorial {
   title: string
   intro: string
+  source?: { label: string; url: string }
   chapters: TutorialChapter[]
 }
 

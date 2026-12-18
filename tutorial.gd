@@ -1,6 +1,6 @@
 extends Node2D
 
-# Interdependency tutorial for Hello Qubits.
+# Hello Quantum tutorial for Hello Qubits.
 # All content comes from tutorial/tutorial.json, which also generates TUTORIAL.md (tools/build_tutorial.py).
 # The board is the Hello Qubits diamond extended with the Y values: all 15 values of two qubits.
 #

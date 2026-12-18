@@ -1,4 +1,4 @@
-"""Reference engine for the Hello Qubits interdependency tutorial.
+"""Reference engine for the Hello Qubits Hello Quantum tutorial.
 
 It does exactly what the game does, so the tutorial can be checked, and followed, without the game.
 

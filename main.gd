@@ -87,10 +87,10 @@ const C_PANEL   := Color(0.22, 0.22, 0.50)
 # ── Phase ──────────────────────────────────────────────────────────────────────
 enum Ph { TITLE, PLAY, SUCCESS }
 
-# Title screen choices: the original puzzles, or the interdependency tutorial (tutorial.tscn).
+# Title screen choices: the original puzzles, or the Hello Quantum tutorial (tutorial.tscn).
 const TITLE_OPTIONS := [
 	["Puzzles", Rect2(330, 360, 300, 46)],
-	["Interdependency tutorial", Rect2(330, 420, 300, 46)],
+	["Hello Quantum tutorial", Rect2(330, 420, 300, 46)],
 ]
 var _ph: Ph = Ph.TITLE
 

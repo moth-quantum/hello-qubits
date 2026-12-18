@@ -7,7 +7,7 @@ const noto = Noto_Sans({ subsets: ['latin'], variable: '--font-noto' })
 export const metadata: Metadata = {
   title: 'Hello Qubits',
   description:
-    'A two-qubit quantum computing puzzle game, with an interdependency tutorial on how the 15 values of two qubits depend on each other.',
+    'A two-qubit quantum computing puzzle game, with an interactive Hello Quantum tutorial on taking your first steps into quantum computation.',
 }
 
 export const viewport: Viewport = {

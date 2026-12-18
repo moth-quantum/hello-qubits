@@ -4,7 +4,7 @@ import { TutorialGame } from '@/components/tutorial/tutorial-game'
 import type { Tutorial } from '@/lib/tutorial'
 
 export const metadata: Metadata = {
-  title: 'Interdependency tutorial | Hello Qubits',
+  title: 'Hello Quantum tutorial | Hello Qubits',
   description: (data as Tutorial).intro,
 }
 

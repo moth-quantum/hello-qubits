@@ -1,4 +1,4 @@
-# Two-qubit Pauli engine for the interdependency tutorial.
+# Two-qubit Pauli engine for the Hello Quantum tutorial.
 # Mirrors tools/tutorial_engine.py exactly (the tutorial's checks run on that file).
 #
 # Conventions: a word is two letters from I, X, Y, Z; the first letter is qubit 1 (the high bit of the

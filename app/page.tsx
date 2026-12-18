@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 const OPTIONS = [
   { href: '/puzzles', label: 'Puzzles' },
-  { href: '/tutorial', label: 'Interdependency tutorial' },
+  { href: '/tutorial', label: 'Hello Quantum tutorial' },
 ]
 
 export default function TitlePage() {
